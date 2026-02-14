@@ -185,10 +185,15 @@ local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:SetScript("OnEvent", function(self, event, arg1)
     if event == "ADDON_LOADED" and arg1 == addonName then
-        db = GlowingCursorDB or addon.defaults
+        db = GlowingCursorDB or {}
         
-        C_Timer.After(0.5, function()
-            BuildOptionsPanel()
-        end)
+        for k, v in pairs(addon.defaults) do
+            if db[k] == nil then
+                db[k] = v
+            end
+        end
+
+        GlowingCursorDB = db
+        BuildOptionsPanel()
     end
 end)
